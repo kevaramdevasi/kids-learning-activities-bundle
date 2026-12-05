@@ -1,0 +1,6 @@
+{
+  "name": "Kids Learning Activities Super Bundle",
+  "description": "15,000+ printable educational worksheets, activities, games, and learning resources for little learners aged 2–7. Instant digital download for home, classroom, and homeschooling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

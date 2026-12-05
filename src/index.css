@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-navy: #132238;
+  --color-navy-muted: #3A4B63;
+  --color-cream: #FAF8F3;
+  --color-sky-soft: #EAF4FB;
+  --color-sky-border: #C8E2F4;
+  --color-coral: #D94B38;
+  --color-coral-hover: #C03D2B;
+  --color-sunshine: #F6C445;
+  --color-mint-soft: #E7F5EE;
+  --color-mint: #1F7A5A;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    color: var(--color-navy);
+    background-color: var(--color-cream);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #132238;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes progress-stripes {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 28px 0;
+  }
+}
+
+.bg-striped-progress {
+  background-color: #D94B38;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.16) 0px,
+    rgba(255, 255, 255, 0.16) 7px,
+    transparent 7px,
+    transparent 14px
+  );
+  background-size: 28px 28px;
+  animation: progress-stripes 1.4s linear infinite;
+}

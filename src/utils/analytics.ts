@@ -4,7 +4,8 @@ export type ConversionEventName =
   | 'play_video_demo'
   | 'begin_checkout'
   | 'select_gallery_category'
-  | 'expand_faq';
+  | 'expand_faq'
+  | 'view_thank_you_page';
 
 interface ConversionPayload {
   source?: string;
@@ -55,6 +56,54 @@ export function trackConversionEvent(
     window.dataLayer.push({
       event: eventName,
       ...payload,
+    });
+  }
+}
+
+export function trackPurchaseConversion(paymentId?: string): void {
+  if (typeof window === 'undefined') return;
+
+  const storageKey = `klb_purchase_tracked_${paymentId || 'default'}`;
+  try {
+    if (window.sessionStorage.getItem(storageKey) === '1') {
+      return;
+    }
+    window.sessionStorage.setItem(storageKey, '1');
+  } catch {
+    // Continue even if sessionStorage is unavailable
+  }
+
+  if (typeof window.fbq === 'function') {
+    window.fbq('track', 'Purchase', {
+      content_name: 'Kids Learning Activities Super Bundle',
+      content_type: 'product',
+      value: 148,
+      currency: 'INR',
+      ...(paymentId ? { order_id: paymentId } : {}),
+    });
+  }
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'purchase', {
+      transaction_id: paymentId || undefined,
+      value: 148,
+      currency: 'INR',
+      items: [
+        {
+          item_name: 'Kids Learning Activities Super Bundle',
+          price: 148,
+          quantity: 1,
+        },
+      ],
+    });
+  }
+
+  if (Array.isArray(window.dataLayer)) {
+    window.dataLayer.push({
+      event: 'purchase',
+      value: 148,
+      currency: 'INR',
+      transaction_id: paymentId || undefined,
     });
   }
 }

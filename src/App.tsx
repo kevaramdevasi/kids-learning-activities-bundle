@@ -21,28 +21,37 @@ import {
   LegalPolicyPage,
   getLegalKeyFromLocation,
 } from './components/LegalPolicyPage';
+import {
+  ThankYouPage,
+  isThankYouLocation,
+} from './components/ThankYouPage';
 import { ExitOfferModal } from './components/ExitOfferModal';
 import { SocialSignalToast } from './components/SocialSignalToast';
 import { PRODUCT_CONFIG } from './config/productConfig';
 import { trackConversionEvent } from './utils/analytics';
 
+type ActiveView = 'home' | 'thankyou' | LegalDocKey;
+
+function resolveViewFromLocation(): ActiveView {
+  if (typeof window === 'undefined') return 'home';
+  const { pathname, hash } = window.location;
+  if (isThankYouLocation(pathname, hash)) return 'thankyou';
+  return getLegalKeyFromLocation(pathname, hash) ?? 'home';
+}
+
 export default function App() {
   const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
-  const [activeLegalPage, setActiveLegalPage] = useState<LegalDocKey | null>(() =>
-    typeof window !== 'undefined'
-      ? getLegalKeyFromLocation(window.location.pathname, window.location.hash)
-      : null
-  );
+  const [activeView, setActiveView] = useState<ActiveView>(resolveViewFromLocation);
 
   useEffect(() => {
-    trackConversionEvent('view_bundle_page', { source: 'page_load' });
-  }, []);
+    if (activeView === 'home') {
+      trackConversionEvent('view_bundle_page', { source: 'page_load' });
+    }
+  }, [activeView]);
 
   useEffect(() => {
     const syncFromLocation = () => {
-      setActiveLegalPage(
-        getLegalKeyFromLocation(window.location.pathname, window.location.hash)
-      );
+      setActiveView(resolveViewFromLocation());
     };
     window.addEventListener('popstate', syncFromLocation);
     window.addEventListener('hashchange', syncFromLocation);
@@ -57,7 +66,7 @@ export default function App() {
     if (window.location.pathname !== nextPath) {
       window.history.pushState({}, '', nextPath);
     }
-    setActiveLegalPage(doc);
+    setActiveView(doc);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -65,7 +74,7 @@ export default function App() {
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', sectionId ? `/#${sectionId}` : '/');
     }
-    setActiveLegalPage(null);
+    setActiveView('home');
     setTimeout(() => {
       if (sectionId && sectionId !== 'top') {
         document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
@@ -86,17 +95,25 @@ export default function App() {
     setIsCheckoutModalOpen(true);
   };
 
+  const isLegalPage = activeView !== 'home' && activeView !== 'thankyou';
+
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#132238] overflow-x-clip">
       <AnnouncementAndNav
         onPrimaryAction={handlePrimaryAction}
-        onNavigateHome={activeLegalPage ? navigateHome : undefined}
+        onNavigateHome={activeView !== 'home' ? navigateHome : undefined}
+        isThankYouPage={activeView === 'thankyou'}
       />
 
       <main className="flex-1">
-        {activeLegalPage ? (
+        {activeView === 'thankyou' ? (
+          <ThankYouPage
+            onBackHome={() => navigateHome()}
+            onOpenLegalPage={openLegalPage}
+          />
+        ) : isLegalPage ? (
           <LegalPolicyPage
-            docKey={activeLegalPage}
+            docKey={activeView}
             onSelectDoc={openLegalPage}
             onBackHome={() => navigateHome()}
             onPrimaryAction={handlePrimaryAction}
@@ -125,9 +142,10 @@ export default function App() {
       <FinalCtaAndFooter
         onPurchaseClick={handlePrimaryAction}
         onOpenLegalPage={openLegalPage}
+        hideMobileStickyBar={activeView !== 'home'}
       />
 
-      {!activeLegalPage && (
+      {activeView === 'home' && (
         <>
           <SocialSignalToast />
 

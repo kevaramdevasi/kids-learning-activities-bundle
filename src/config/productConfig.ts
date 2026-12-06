@@ -45,6 +45,8 @@ export interface ProductConfig {
   razorpayPaymentButtonId: string;
   /** Describe how buyers receive their files after checkout. */
   deliveryMethod: string;
+  /** Optional direct download or Google Drive access link shown on the Thank You page. */
+  downloadUrl: string;
   /** Optional YouTube, Vimeo, or MP4 URL. Section stays hidden while empty. */
   videoEmbedUrl: string;
   /** How customers should contact you to request a refund within 7 days. */
@@ -85,6 +87,7 @@ export const PRODUCT_CONFIG: ProductConfig = {
   razorpayPaymentButtonId: 'pl_U8P5N189sMEmTX',
   deliveryMethod:
     'Instant digital download access is provided immediately after checkout via confirmation page and email.',
+  downloadUrl: '/assets/aistudio/KidsRessources_f825209e.pdf',
   videoEmbedUrl: '',
   refundRequestMethod:
     'Reply to your order confirmation email or contact our support team within 7 days of purchase with your order details.',
@@ -92,7 +95,7 @@ export const PRODUCT_CONFIG: ProductConfig = {
     'Your purchase is protected by our 7-Day Money-Back Guarantee. Explore the Kids Learning Activities Super Bundle with confidence—if you are not satisfied, you can request a refund within 7 days of purchase by contacting our support email with your order details.',
   licenseSummary:
     'Includes Private Label Rights (PLR) and Master Resell Rights (MRR) for eligible digital materials, strictly subject to the license file included with your download.',
-  contactEmail: 'support@kidslearningsuperbundle.com',
+  contactEmail: 'desaitrademart@gmail.com',
   supportHours: 'Digital Customer Support · Replies within 1–2 business days',
   copyrightHolder: 'Kids Learning Activities Super Bundle',
   couponCode: '',

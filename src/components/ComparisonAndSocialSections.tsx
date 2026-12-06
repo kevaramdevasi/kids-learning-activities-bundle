@@ -88,16 +88,16 @@ export const ComparisonAndSocialSections: React.FC<ComparisonAndAudienceProps> =
   return (
     <>
       {/* NEW SECTION: BEFORE VS AFTER & PARENT DECISION SECTION */}
-      <section className="bg-white py-12 sm:py-16 border-b border-[#132238]/8">
+      <section className="bg-white pt-[20px] pb-[19px] sm:py-16 border-b border-[#132238]/8">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto">
             <p className="text-xs sm:text-sm font-semibold text-[#D94B38] mb-2">
               Make Every Learning Moment Count
             </p>
-            <h2 className="font-display font-bold text-[#132238] text-[clamp(1.5rem,3vw,2.3rem)] leading-[1.18]">
+            <h2 className="font-display font-bold text-[#132238] text-[1.5rem] sm:text-3xl leading-[1.2]">
               Stop Searching Every Day. Start Printing in Seconds.
             </h2>
-            <p className="mt-2.5 text-sm sm:text-base text-[#3A4B63]">
+            <p className="mt-2.5 text-sm sm:text-base text-[#3A4B63] leading-relaxed">
               See how one organized digital toolkit simplifies daily learning for children aged 2–7.
             </p>
           </div>
@@ -147,7 +147,7 @@ export const ComparisonAndSocialSections: React.FC<ComparisonAndAudienceProps> =
               <span>YES! GET INSTANT ACCESS TO ALL 15,000+ PAGES</span>
               <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
             </button>
-            <p className="mt-2.5 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#1F7A5A] w-full">
+            <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-[#1F7A5A] text-center">
               <ShieldCheck className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span>One-Time Digital Purchase · 7-Day Money-Back Guarantee</span>
             </p>
@@ -156,10 +156,10 @@ export const ComparisonAndSocialSections: React.FC<ComparisonAndAudienceProps> =
       </section>
 
       {/* NEW SECTION: WHO IT'S PERFECT FOR + REAL SOCIAL SHARE SIGNALS */}
-      <section className="bg-[#FAF8F3] py-12 sm:py-14 border-b border-[#132238]/8">
+      <section className="bg-[#FAF8F3] pt-[9px] pb-0 sm:py-14 border-b border-[#132238]/8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center max-w-2xl mx-auto">
-            <h2 className="font-display font-bold text-[#132238] text-[clamp(1.45rem,2.8vw,2.1rem)] leading-[1.18]">
+            <h2 className="font-display font-bold text-[#132238] text-[1.5rem] sm:text-3xl leading-[1.2]">
               Built for Every Early Learning Setting
             </h2>
           </div>
@@ -170,7 +170,7 @@ export const ComparisonAndSocialSections: React.FC<ComparisonAndAudienceProps> =
               return (
                 <div
                   key={pillar.title}
-                  className="bg-white rounded-xl border border-[#132238]/10 p-4 flex items-start gap-3"
+                  className="bg-white rounded-xl border border-[#132238]/10 p-4 sm:p-5 flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-left gap-3"
                 >
                   <div
                     className={`w-10 h-10 rounded-lg ${pillar.bg} ${pillar.color} flex items-center justify-center shrink-0`}
@@ -179,7 +179,7 @@ export const ComparisonAndSocialSections: React.FC<ComparisonAndAudienceProps> =
                   </div>
                   <div>
                     <h3 className="font-display font-bold text-sm text-[#132238]">{pillar.title}</h3>
-                    <p className="mt-1 text-xs text-[#3A4B63] leading-relaxed">{pillar.detail}</p>
+                    <p className="mt-1 text-sm text-[#3A4B63] leading-relaxed">{pillar.detail}</p>
                   </div>
                 </div>
               );
@@ -188,7 +188,7 @@ export const ComparisonAndSocialSections: React.FC<ComparisonAndAudienceProps> =
 
           {/* Share With Fellow Parents & Educators */}
           <div className="mt-8 bg-white rounded-2xl border border-[#132238]/10 p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3 text-center sm:text-left">
+            <div className="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
               <div className="w-10 h-10 rounded-xl bg-[#EAF4FB] text-[#1E5B88] flex items-center justify-center shrink-0">
                 <Share2 className="w-5 h-5" aria-hidden="true" />
               </div>
@@ -196,7 +196,7 @@ export const ComparisonAndSocialSections: React.FC<ComparisonAndAudienceProps> =
                 <p className="font-display font-bold text-sm sm:text-base text-[#132238]">
                   Know a Parent, Teacher, or Homeschooler?
                 </p>
-                <p className="text-xs text-[#3A4B63]">
+                <p className="mt-0.5 text-sm text-[#3A4B63]">
                   Share this printable learning collection with your community.
                 </p>
               </div>

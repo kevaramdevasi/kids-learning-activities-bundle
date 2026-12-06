@@ -3,9 +3,13 @@ import { PRODUCT_CONFIG } from '../config/productConfig';
 
 interface AnnouncementAndNavProps {
   onPrimaryAction: (source: string) => void;
+  onNavigateHome?: (sectionId?: string) => void;
 }
 
-export const AnnouncementAndNav: React.FC<AnnouncementAndNavProps> = ({ onPrimaryAction }) => {
+export const AnnouncementAndNav: React.FC<AnnouncementAndNavProps> = ({
+  onPrimaryAction,
+  onNavigateHome,
+}) => {
   return (
     <div className="w-full">
       {/* SECTION 1: TOP PROGRESS & OFFER BANNER */}
@@ -24,7 +28,7 @@ export const AnnouncementAndNav: React.FC<AnnouncementAndNavProps> = ({ onPrimar
             aria-label="Order Processing - Step 2 of 3"
             className="w-full max-w-sm h-7 rounded-full bg-white border border-white/25 overflow-hidden shadow-inner flex items-center"
           >
-            <div className="h-full w-[72%] sm:w-[68%] bg-striped-progress flex items-center justify-center px-3 rounded-l-full">
+            <div className="h-full w-[78%] sm:w-[68%] bg-striped-progress flex items-center justify-center px-3 rounded-l-full">
               <span className="text-[11px] sm:text-xs font-bold text-white whitespace-nowrap tracking-tight">
                 Order Processing - Step 2 of 3
               </span>
@@ -43,7 +47,13 @@ export const AnnouncementAndNav: React.FC<AnnouncementAndNavProps> = ({ onPrimar
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#top"
-            className="font-display text-base sm:text-lg font-bold tracking-tight text-[#132238] truncate max-w-[170px] sm:max-w-none shrink-0"
+            onClick={(e) => {
+              if (onNavigateHome) {
+                e.preventDefault();
+                onNavigateHome('top');
+              }
+            }}
+            className="font-display text-sm sm:text-lg font-bold tracking-tight text-[#132238] whitespace-nowrap shrink-0"
           >
             {PRODUCT_CONFIG.brandName}
           </a>
@@ -55,30 +65,60 @@ export const AnnouncementAndNav: React.FC<AnnouncementAndNavProps> = ({ onPrimar
           >
             <a
               href="#whats-inside"
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome('whats-inside');
+                }
+              }}
               className="hover:text-[#132238] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               What's Inside
             </a>
             <a
               href="#previews"
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome('previews');
+                }
+              }}
               className="hover:text-[#132238] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Previews
             </a>
             <a
               href="#ages"
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome('ages');
+                }
+              }}
               className="hover:text-[#132238] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Ages 2–7
             </a>
             <a
               href="#offer"
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome('offer');
+                }
+              }}
               className="hover:text-[#132238] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               Offer
             </a>
             <a
               href="#faq"
+              onClick={(e) => {
+                if (onNavigateHome) {
+                  e.preventDefault();
+                  onNavigateHome('faq');
+                }
+              }}
               className="hover:text-[#132238] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
             >
               FAQ

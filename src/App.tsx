@@ -13,8 +13,14 @@ import { ComparisonAndSocialSections } from './components/ComparisonAndSocialSec
 import { RightsOfferAndTestimonialsSections } from './components/RightsOfferAndTestimonialsSections';
 import { FaqSection } from './components/FaqSection';
 import { FairWarningSection } from './components/FairWarningSection';
-import { FinalCtaAndFooter, LegalDocKey } from './components/FinalCtaAndFooter';
-import { CheckoutModal, PolicyModal } from './components/CheckoutAndPolicyModals';
+import { FinalCtaAndFooter } from './components/FinalCtaAndFooter';
+import { CheckoutModal } from './components/CheckoutAndPolicyModals';
+import {
+  LegalDocKey,
+  LEGAL_ROUTE_MAP,
+  LegalPolicyPage,
+  getLegalKeyFromLocation,
+} from './components/LegalPolicyPage';
 import { ExitOfferModal } from './components/ExitOfferModal';
 import { SocialSignalToast } from './components/SocialSignalToast';
 import { PRODUCT_CONFIG } from './config/productConfig';
@@ -22,11 +28,52 @@ import { trackConversionEvent } from './utils/analytics';
 
 export default function App() {
   const [isCheckoutModalOpen, setIsCheckoutModalOpen] = useState(false);
-  const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocKey | null>(null);
+  const [activeLegalPage, setActiveLegalPage] = useState<LegalDocKey | null>(() =>
+    typeof window !== 'undefined'
+      ? getLegalKeyFromLocation(window.location.pathname, window.location.hash)
+      : null
+  );
 
   useEffect(() => {
     trackConversionEvent('view_bundle_page', { source: 'page_load' });
   }, []);
+
+  useEffect(() => {
+    const syncFromLocation = () => {
+      setActiveLegalPage(
+        getLegalKeyFromLocation(window.location.pathname, window.location.hash)
+      );
+    };
+    window.addEventListener('popstate', syncFromLocation);
+    window.addEventListener('hashchange', syncFromLocation);
+    return () => {
+      window.removeEventListener('popstate', syncFromLocation);
+      window.removeEventListener('hashchange', syncFromLocation);
+    };
+  }, []);
+
+  const openLegalPage = (doc: LegalDocKey) => {
+    const nextPath = LEGAL_ROUTE_MAP[doc];
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({}, '', nextPath);
+    }
+    setActiveLegalPage(doc);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navigateHome = (sectionId?: string) => {
+    if (window.location.pathname !== '/') {
+      window.history.pushState({}, '', sectionId ? `/#${sectionId}` : '/');
+    }
+    setActiveLegalPage(null);
+    setTimeout(() => {
+      if (sectionId && sectionId !== 'top') {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 30);
+  };
 
   const handlePrimaryAction = (source: string) => {
     trackConversionEvent('begin_checkout', { source });
@@ -41,43 +88,56 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F3] text-[#132238] overflow-x-clip">
-      <AnnouncementAndNav onPrimaryAction={handlePrimaryAction} />
+      <AnnouncementAndNav
+        onPrimaryAction={handlePrimaryAction}
+        onNavigateHome={activeLegalPage ? navigateHome : undefined}
+      />
 
       <main className="flex-1">
-        <HeroSection onPrimaryAction={handlePrimaryAction} />
+        {activeLegalPage ? (
+          <LegalPolicyPage
+            docKey={activeLegalPage}
+            onSelectDoc={openLegalPage}
+            onBackHome={() => navigateHome()}
+            onPrimaryAction={handlePrimaryAction}
+          />
+        ) : (
+          <>
+            <HeroSection onPrimaryAction={handlePrimaryAction} />
 
-        <ProblemsAndCategoriesSections />
+            <ProblemsAndCategoriesSections />
 
-        <PreviewGallerySection onPrimaryAction={handlePrimaryAction} />
+            <PreviewGallerySection onPrimaryAction={handlePrimaryAction} />
 
-        <AgesStepsAndBenefitsSections />
+            <AgesStepsAndBenefitsSections />
 
-        <ComparisonAndSocialSections onPrimaryAction={handlePrimaryAction} />
+            <ComparisonAndSocialSections onPrimaryAction={handlePrimaryAction} />
 
-        <RightsOfferAndTestimonialsSections onPurchaseClick={handlePrimaryAction} />
+            <RightsOfferAndTestimonialsSections onPurchaseClick={handlePrimaryAction} />
 
-        <FaqSection />
+            <FaqSection />
 
-        <FairWarningSection onPurchaseClick={handlePrimaryAction} />
+            <FairWarningSection onPurchaseClick={handlePrimaryAction} />
+          </>
+        )}
       </main>
 
       <FinalCtaAndFooter
         onPurchaseClick={handlePrimaryAction}
-        onOpenLegalModal={(doc) => setActiveLegalDoc(doc)}
+        onOpenLegalPage={openLegalPage}
       />
 
-      <SocialSignalToast />
+      {!activeLegalPage && (
+        <>
+          <SocialSignalToast />
 
-      <ExitOfferModal onClaimAccess={() => handlePrimaryAction('exit_offer_cta')} />
+          <ExitOfferModal onClaimAccess={() => handlePrimaryAction('exit_offer_cta')} />
+        </>
+      )}
 
       <CheckoutModal
         isOpen={isCheckoutModalOpen}
         onClose={() => setIsCheckoutModalOpen(false)}
-      />
-
-      <PolicyModal
-        docKey={activeLegalDoc}
-        onClose={() => setActiveLegalDoc(null)}
       />
     </div>
   );

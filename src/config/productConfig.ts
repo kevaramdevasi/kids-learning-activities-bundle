@@ -77,7 +77,7 @@ export interface ProductConfig {
 }
 
 export const PRODUCT_CONFIG: ProductConfig = {
-  brandName: 'Kids Learning Super Bundle',
+  brandName: 'Kids Learning Bundle',
   productName: 'Kids Learning Activities Super Bundle',
   sellingPrice: '₹148',
   originalPrice: '₹299',

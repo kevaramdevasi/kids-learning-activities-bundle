@@ -17,10 +17,10 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="bg-[#FAF8F3] py-12 sm:py-16 border-b border-[#132238]/8">
+    <section id="faq" className="bg-[#FAF8F3] pt-[10px] pb-[20px] sm:py-16 border-b border-[#132238]/8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center max-w-2xl mx-auto mb-8">
-          <h2 className="font-display font-bold text-[#132238] text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.18]">
+          <h2 className="font-display font-bold text-[#132238] text-[1.5rem] sm:text-3xl leading-[1.2]">
             Frequently Asked Questions
           </h2>
         </div>

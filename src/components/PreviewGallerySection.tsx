@@ -14,15 +14,15 @@ export const PreviewGallerySection: React.FC<PreviewGallerySectionProps> = ({ on
   const hasCustomScreenshots = PRODUCT_CONFIG.previewImages.length > 0;
 
   return (
-    <section id="previews" className="bg-white py-12 sm:py-16 border-b border-[#132238]/8">
+    <section id="previews" className="bg-white pt-[15px] pb-[25px] sm:py-16 border-b border-[#132238]/8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="max-w-2xl mx-auto text-center">
-          <h2 className="font-display font-bold text-[#132238] text-[clamp(1.5rem,3vw,2.3rem)] leading-[1.18]">
+          <h2 className="font-display font-bold text-[#132238] text-[clamp(1.05rem,4.7vw,1.875rem)] leading-[1.2] whitespace-nowrap">
             Take a Look at What You'll Get!
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-[#3A4B63]">
-            Preview actual worksheet collections inside the 15,000+ Education Resource Bundle—from tracing and
-            flashcards to mazes, body parts, farm animals, and emotions.
+          <p className="mt-2.5 text-[11px] sm:text-base text-[#3A4B63] leading-relaxed max-w-sm sm:max-w-2xl mx-auto">
+            Preview worksheets inside the 15,000+ bundle—from tracing and flashcards to mazes, farm animals,
+            and emotions.
           </p>
         </div>
 

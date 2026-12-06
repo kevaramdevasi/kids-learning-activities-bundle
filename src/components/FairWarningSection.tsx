@@ -49,7 +49,7 @@ export const FairWarningSection: React.FC<FairWarningSectionProps> = ({ onPurcha
   const seconds = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <section id="fair-warning" className="bg-white py-12 sm:py-16 border-b border-[#132238]/8">
+    <section id="fair-warning" className="bg-white pt-[20px] pb-[20px] sm:py-16 border-b border-[#132238]/8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         {/* Header Warning Callout */}
         <div className="text-center">
@@ -59,7 +59,7 @@ export const FairWarningSection: React.FC<FairWarningSectionProps> = ({ onPurcha
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </div>
 
-          <h2 className="mt-4 font-display font-extrabold text-[#132238] text-[clamp(1.75rem,3.6vw,2.6rem)] leading-[1.15]">
+          <h2 className="mt-4 font-display font-extrabold text-[#132238] text-[1.6rem] sm:text-3xl lg:text-4xl leading-[1.18]">
             Time Is Running Out.
           </h2>
 
@@ -132,7 +132,7 @@ export const FairWarningSection: React.FC<FairWarningSectionProps> = ({ onPurcha
             </div>
           </div>
 
-          <div className="md:col-span-7 space-y-3.5 text-sm sm:text-base text-[#3A4B63] leading-relaxed">
+          <div className="md:col-span-7 space-y-3.5 text-[12px] sm:text-base text-[#3A4B63] leading-relaxed text-center md:text-left">
             <p>
               Don’t keep spending your evenings searching different websites for fresh kids’ worksheets. Get all
               15,000+ printable pages in one organized digital bundle—covering Alphabet, Numbers, Mazes,
@@ -163,7 +163,7 @@ export const FairWarningSection: React.FC<FairWarningSectionProps> = ({ onPurcha
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </button>
 
-          <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#B23929] w-full">
+          <p className="mt-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-[#B23929] text-center">
             <ShieldCheck className="w-4 h-4 text-[#1F7A5A] shrink-0" aria-hidden="true" />
             <span>Instant Digital Download · Protected by Our 7-Day Money-Back Guarantee</span>
           </p>

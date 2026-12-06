@@ -1,8 +1,9 @@
 import React from 'react';
 import { X, CheckCircle2, FileText, ShieldCheck, Lock } from 'lucide-react';
 import { PRODUCT_CONFIG } from '../config/productConfig';
-import { LegalDocKey } from './FinalCtaAndFooter';
+import { LegalDocKey } from './LegalPolicyPage';
 import { RazorpayPaymentButton } from './RazorpayPaymentButton';
+import { ResilientImage } from './ResilientImage';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -23,7 +24,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 border border-[#132238]/15 shadow-xl"
+        className="bg-white rounded-2xl max-w-md w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 border border-[#132238]/15 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -74,6 +75,15 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
 
         {hasRazorpayButton && (
           <div className="mt-4 p-4 rounded-xl bg-[#EAF4FB]/60 border border-[#C8E2F4] text-center">
+            <div className="mb-3 overflow-hidden rounded-xl border border-[#132238]/10 bg-white">
+              <ResilientImage
+                src="/assets/aistudio/Kids_Learning_Activities_Super_Bundle_f5a0dd0a.png"
+                alt="Kids Learning Activities Super Bundle – 15,000+ Printable Pages"
+                className="w-full h-auto object-contain"
+                fallbackTitle="Kids Learning Activities Super Bundle"
+                fallbackSubtitle="15,000+ Printable Pages"
+              />
+            </div>
             <p className="text-xs font-semibold text-[#132238] mb-3 inline-flex items-center justify-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-[#1E5B88]" aria-hidden="true" />
               <span>Pay Securely via Razorpay (UPI, Cards, NetBanking)</span>

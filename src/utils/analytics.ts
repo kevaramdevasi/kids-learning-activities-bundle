@@ -36,7 +36,15 @@ export function trackConversionEvent(
     if (eventName === 'begin_checkout') {
       window.fbq('track', 'InitiateCheckout', {
         content_name: 'Kids Learning Activities Super Bundle',
+        value: 148,
+        currency: 'INR',
         source: payload.source ?? 'landing_page',
+      });
+    } else if (eventName === 'view_bundle_page') {
+      window.fbq('track', 'ViewContent', {
+        content_name: 'Kids Learning Activities Super Bundle',
+        value: 148,
+        currency: 'INR',
       });
     } else {
       window.fbq('trackCustom', eventName, payload);

@@ -100,37 +100,39 @@ export const SocialSignalToast: React.FC = () => {
     <aside
       aria-live="polite"
       aria-label="Recent order notification"
-      className="hidden md:flex fixed bottom-5 left-5 z-40 max-w-sm bg-white rounded-2xl border border-[#132238]/12 shadow-lg p-3.5 pr-9 items-center gap-3 transition-opacity duration-200"
+      className="flex fixed bottom-16 left-3 right-3 md:bottom-5 md:left-5 md:right-auto z-30 md:max-w-sm bg-white rounded-2xl border border-[#132238]/12 shadow-lg p-2.5 pr-9 md:p-3.5 md:pr-9 items-center gap-2.5 md:gap-3 transition-opacity duration-200"
     >
       <button
         type="button"
         onClick={() => setIsDismissed(true)}
         aria-label="Dismiss notification"
-        className="absolute top-2 right-2 w-6 h-6 rounded-md text-[#3A4B63] hover:text-[#132238] hover:bg-[#FAF8F3] flex items-center justify-center cursor-pointer"
+        className="absolute top-1.5 right-1.5 md:top-2 md:right-2 w-7 h-7 md:w-6 md:h-6 rounded-md text-[#3A4B63] hover:text-[#132238] hover:bg-[#FAF8F3] flex items-center justify-center cursor-pointer"
       >
         <X className="w-3.5 h-3.5" aria-hidden="true" />
       </button>
 
       {/* Initial Avatar + Cart Badge */}
       <div
-        className={`relative w-11 h-11 rounded-full ${avatarTone} font-display font-extrabold text-base flex items-center justify-center shrink-0`}
+        className={`relative w-9 h-9 md:w-11 md:h-11 rounded-full ${avatarTone} font-display font-extrabold text-sm md:text-base flex items-center justify-center shrink-0`}
       >
-        {isRealBuyerFeed ? initial : <ShieldCheck className="w-5 h-5" aria-hidden="true" />}
-        <span className="absolute -bottom-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#1E5B88] text-white flex items-center justify-center border-2 border-white">
+        {isRealBuyerFeed ? initial : <ShieldCheck className="w-4 h-4 md:w-5 md:h-5" aria-hidden="true" />}
+        <span className="absolute -bottom-0.5 -right-0.5 w-4 h-4 md:w-5 md:h-5 rounded-full bg-[#1E5B88] text-white flex items-center justify-center border-2 border-white">
           {isRealBuyerFeed ? (
-            <ShoppingCart className="w-2.5 h-2.5" aria-hidden="true" />
+            <ShoppingCart className="w-2 h-2 md:w-2.5 md:h-2.5" aria-hidden="true" />
           ) : (
-            <ShieldCheck className="w-2.5 h-2.5" aria-hidden="true" />
+            <ShieldCheck className="w-2 h-2 md:w-2.5 md:h-2.5" aria-hidden="true" />
           )}
         </span>
       </div>
 
-      <div className="min-w-0">
-        <p className="font-display font-bold text-sm text-[#132238] truncate">
+      <div className="min-w-0 flex-1">
+        <p className="font-display font-bold text-xs md:text-sm text-[#132238] truncate">
           {current.nameAndLocation}
         </p>
-        <p className="text-xs text-[#3A4B63] leading-snug">{current.actionText}</p>
-        <p className="mt-0.5 text-[11px] font-medium text-[#1F7A5A] inline-flex items-center gap-1">
+        <p className="text-[11px] md:text-xs text-[#3A4B63] leading-snug truncate md:whitespace-normal">
+          {current.actionText}
+        </p>
+        <p className="mt-0.5 text-[10px] md:text-[11px] font-medium text-[#1F7A5A] inline-flex items-center gap-1">
           <CheckCircle2 className="w-3 h-3 text-[#16A34A] shrink-0" aria-hidden="true" />
           <span>Verified Order · {current.timeAgo}</span>
         </p>

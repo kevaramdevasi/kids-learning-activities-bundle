@@ -3,6 +3,7 @@ import { Briefcase, Check, ArrowRight, Star, CheckCircle2 } from 'lucide-react';
 import { PRODUCT_CONFIG } from '../config/productConfig';
 import { GuaranteeSeal } from './GuaranteeBadge';
 import { ResilientImage } from './ResilientImage';
+import { BonusSection } from './BonusSection';
 
 interface RightsOfferAndTestimonialsProps {
   onPurchaseClick: (source: string) => void;
@@ -72,6 +73,9 @@ export const RightsOfferAndTestimonialsSections: React.FC<RightsOfferAndTestimon
           </div>
         </div>
       </section>
+
+      {/* FREE BONUSES SECTION */}
+      <BonusSection onPurchaseClick={onPurchaseClick} />
 
       {/* SECTION 10: MAIN OFFER & 7-DAY MONEY-BACK GUARANTEE */}
       <section id="offer" className="bg-white pt-[16px] pb-[11px] sm:py-16 border-b border-[#132238]/8">

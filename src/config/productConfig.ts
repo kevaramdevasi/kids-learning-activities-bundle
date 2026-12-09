@@ -177,7 +177,7 @@ export const PRODUCT_CONFIG: ProductConfig = {
   ],
   analytics: {
     gaMeasurementId: '',
-    metaPixelId: '4627813564154441',
+    metaPixelId: '1608619594619095',
   },
   previewImages: [],
   bonuses: [],

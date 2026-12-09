@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Check, ArrowRight, ShieldCheck } from 'lucide-react';
 import { PRODUCT_CONFIG } from '../config/productConfig';
+import { ResilientImage } from './ResilientImage';
 
 interface HeroSectionProps {
   onPrimaryAction: (source: string) => void;
@@ -16,39 +17,6 @@ const HERO_BENEFITS = [
 export const HeroSection: React.FC<HeroSectionProps> = ({ onPrimaryAction }) => {
   const hasPrice = PRODUCT_CONFIG.sellingPrice.trim().length > 0;
   const hasOriginalPrice = PRODUCT_CONFIG.originalPrice.trim().length > 0;
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-
-    videoEl.muted = true;
-    videoEl.defaultMuted = true;
-
-    const ensurePlaying = () => {
-      if (!videoEl.paused) return;
-      videoEl.muted = true;
-      videoEl.play().catch(() => {
-        // Ignore browser autoplay restrictions if temporarily blocked
-      });
-    };
-
-    ensurePlaying();
-
-    const handleVisibility = () => {
-      if (!document.hidden) {
-        ensurePlaying();
-      }
-    };
-
-    videoEl.addEventListener('canplay', ensurePlaying);
-    document.addEventListener('visibilitychange', handleVisibility);
-
-    return () => {
-      videoEl.removeEventListener('canplay', ensurePlaying);
-      document.removeEventListener('visibilitychange', handleVisibility);
-    };
-  }, []);
 
   return (
     <section id="top" className="bg-[#FAF8F3] pt-7 pb-[10px] sm:pt-12 sm:pb-16 lg:py-16 border-b border-[#132238]/8">
@@ -134,27 +102,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onPrimaryAction }) => 
             </div>
           </div>
 
-          {/* Right Product Showcase Video Column */}
+          {/* Right Product Showcase Column */}
           <div className="lg:col-span-6 w-full max-w-md lg:max-w-none mx-auto">
             <div className="rounded-2xl bg-white border border-[#132238]/10 pt-[5px] px-3 pb-3 sm:p-4 shadow-sm">
-              <div className="w-full overflow-hidden rounded-xl bg-[#0B1420]">
-                <video
-                  ref={videoRef}
-                  src="/assets/aistudio/video_2026-12-06_14-48-35_ffa4bbfe.mp4"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  disablePictureInPicture
-                  preload="auto"
-                  onPause={() => {
-                    if (!document.hidden) {
-                      videoRef.current?.play().catch(() => {});
-                    }
-                  }}
-                  onContextMenu={(e) => e.preventDefault()}
-                  aria-label="Kids Learning Activities Super Bundle – 15,000+ Printable Pages video preview"
-                  className="w-full h-auto block pointer-events-none select-none"
+              <div className="w-full overflow-hidden rounded-xl bg-white">
+                <ResilientImage
+                  src="/assets/aistudio/Kids_Learning_Activities_Super_Bundle_f5a0dd0a.png"
+                  alt="Kids Learning Activities Super Bundle – 15,000+ Printable Pages for Ages 2–7"
+                  className="w-full h-auto block object-contain"
+                  fallbackTitle="Kids Learning Activities Super Bundle"
+                  fallbackSubtitle="15,000+ Printable Pages · Ages 2–7"
                 />
               </div>
               <div className="mt-3 pt-2.5 border-t border-[#132238]/8 flex flex-wrap items-center justify-between gap-2 text-xs text-[#3A4B63]">

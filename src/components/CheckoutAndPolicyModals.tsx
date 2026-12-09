@@ -86,7 +86,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({ isOpen, onClose })
             </div>
             <p className="text-xs font-semibold text-[#132238] mb-3 inline-flex items-center justify-center gap-1.5">
               <Lock className="w-3.5 h-3.5 text-[#1E5B88]" aria-hidden="true" />
-              <span>Pay Securely via Razorpay (UPI, Cards, NetBanking)</span>
+              <span>Pay Securely via UPI, Cards, or NetBanking</span>
             </p>
             <RazorpayPaymentButton paymentButtonId={PRODUCT_CONFIG.razorpayPaymentButtonId} />
           </div>

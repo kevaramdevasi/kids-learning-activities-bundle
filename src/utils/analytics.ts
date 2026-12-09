@@ -5,7 +5,8 @@ export type ConversionEventName =
   | 'begin_checkout'
   | 'select_gallery_category'
   | 'expand_faq'
-  | 'view_thank_you_page';
+  | 'view_thank_you_page'
+  | 'proceed_to_payment';
 
 interface ConversionPayload {
   source?: string;
@@ -40,6 +41,14 @@ export function trackConversionEvent(
         value: 148,
         currency: 'INR',
         source: payload.source ?? 'landing_page',
+      });
+    } else if (eventName === 'proceed_to_payment') {
+      window.fbq('track', 'AddPaymentInfo', {
+        content_name: 'Kids Learning Activities Super Bundle',
+        content_type: 'product',
+        value: 148,
+        currency: 'INR',
+        source: payload.source ?? 'checkout_modal',
       });
     } else if (eventName === 'view_bundle_page') {
       window.fbq('track', 'ViewContent', {
